@@ -2,6 +2,7 @@
 	import { resolve } from "$app/paths";
 	import { Map, MapSource, MapLayer } from "@onsvisual/svelte-maps";
 	import { bestfitLayers } from "$lib/config";
+	import FeatureHighlight, { isHighlighted } from "./FeatureHighlight.svelte";
 
 	const fitBoundsOptions = { padding: 20 };
 
@@ -52,21 +53,15 @@
 				promoteId={l.idKey}
 				maxzoom={12}
 			>
+				<FeatureHighlight codes={codes[l.key]} />
 				<MapLayer
 					id="{l.key}-line"
 					type="fill"
 					paint={{
 						"fill-color": `rgb(${l.color.join(",")})`,
-						"fill-opacity": [
-							"case",
-							["==", ["feature-state", "highlighted"], true],
-							0.2,
-							0
-						],
+						"fill-opacity": ["case", isHighlighted(l.idKey), 0.2, 0],
 						"fill-outline-color": "rgba(0,0,0,0)"
 					}}
-					highlight
-					highlighted={codes[l.key]}
 				/>
 			</MapSource>
 		{/each}

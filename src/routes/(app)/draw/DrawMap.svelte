@@ -8,6 +8,7 @@
 	import { MaplibreDraw, Polygon, parseGeoJSON } from "$lib/util/geo";
 	import { onsColors, drawLayerStyles, bestfitLayers } from "$lib/config";
 	import { mapDrawEvent } from "$lib/util/analytics";
+	import FeatureHighlight, { isHighlighted } from "$lib/viz/FeatureHighlight.svelte";
 
 	let { appState = $bindable(), drawState, centroids, bestfitLayer } = $props();
 	let { history, rehistory, activeArea, lastActivePage } = appState;
@@ -186,21 +187,15 @@
 				maxzoom={layer.maxzoom}
 			>
 				{#key id}
+					<FeatureHighlight {codes} />
 					<MapLayer
 						id="bounds-fill"
 						type="fill"
 						paint={{
 							"fill-color": onsColors.beetrootPurple,
-							"fill-opacity": [
-								"case",
-								["==", ["feature-state", "highlighted"], true],
-								0.2,
-								0
-							],
+							"fill-opacity": ["case", isHighlighted(layer.idKey), 0.2, 0],
 							"fill-outline-color": "rgba(0,0,0,0)"
 						}}
-						highlight
-						highlighted={codes}
 					/>
 					<MapLayer
 						id="bounds-outline"
@@ -208,12 +203,7 @@
 						paint={{
 							"line-color": onsColors.beetrootPurple,
 							"line-width": ["interpolate", ["linear"], ["zoom"], 10, 0, 13, 1.5],
-							"line-opacity": [
-								"case",
-								["==", ["feature-state", "highlighted"], true],
-								1,
-								0
-							]
+							"line-opacity": ["case", isHighlighted(layer.idKey), 1, 0]
 						}}
 					/>
 				{/key}
@@ -228,22 +218,16 @@
 				promoteId={layer.idKey}
 			>
 				{#key id}
+					<FeatureHighlight {codes} />
 					<MapLayer
 						id="centroids"
 						type="circle"
 						paint={{
 							"circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 0, 12, 2],
 							"circle-color": onsColors.beetrootPurple,
-							"circle-opacity": [
-								"case",
-								["==", ["feature-state", "highlighted"], true],
-								1,
-								0
-							]
+							"circle-opacity": ["case", isHighlighted(layer.idKey), 1, 0]
 						}}
 						minzoom={10}
-						highlight
-						highlighted={codes}
 					/>
 				{/key}
 			</MapSource>
