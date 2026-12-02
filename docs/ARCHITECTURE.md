@@ -411,12 +411,13 @@ which can amend, restructure or clear only the affected keys.
 
 `appVersion` is a `"major.minor"` string, compared with `compareVersions()`
 (`src/lib/util/common/index.js`) rather than as plain numbers or strings, so `"1.12"` correctly
-counts as newer than `"1.2"`. Bump the major version for a new geography version or a breaking
-change to stored state's structure (the case the migration above handles); bump the minor version
-for anything else that should still refresh the cached reference data, such as a best-fit/geography
-bug fix. `compareVersions()` treats anything that isn't exactly `"major.minor"` - including the
-plain number `appVersion` used before this format was adopted - as older than any valid version, and
-two invalid versions as equal.
+counts as newer than `"1.2"`. Bump the major version only for a breaking change to stored state's
+structure (the case the migration above handles); bump the minor version for anything else that
+should still refresh the cached reference data, such as a new geography version (new versions keep
+superseded codes and the OA/LSOA lookups are frozen, so stored areas stay valid) or a
+best-fit/geography bug fix. `compareVersions()` treats anything that isn't exactly `"major.minor"` -
+including the plain number `appVersion` used before this format was adopted - as older than any
+valid version, and two invalid versions as equal.
 
 ### Coordinating pages through shared state
 

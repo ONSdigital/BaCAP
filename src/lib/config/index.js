@@ -1,10 +1,10 @@
 // APP STATE CONFIG + DEFAULTS
 export const baseUrl = "https://www.ons.gov.uk/visualisations/customprofiles";
-// "major.minor" - compared with compareVersions() in util/common. Bump the major version for a new
-// geography version or a breaking change to the structure of stored state (see getAppState()); bump
-// the minor version for anything else that should refresh the cached reference data, such as a
-// best-fit/geography bug fix.
-export const appVersion = "1.0";
+// "major.minor" - compared with compareVersions() in util/common. Bump the major version only for a
+// breaking change to the structure of stored state (see getAppState()); bump the minor version for
+// anything else that should refresh the cached reference data, such as a new geography version
+// (which keeps superseded codes, so stored areas stay valid) or a best-fit/geography bug fix.
+export const appVersion = "1.1";
 export const initialState = {
 	activeArea: {
 		type: "Feature",
@@ -35,10 +35,10 @@ export const measures = [
 ];
 
 // GEOGRAPHY CONFIG
-export const geoUrl = "https://ons-dp-prod-cdn.s3.eu-west-2.amazonaws.com/maptiles/ap-geos/v4";
+export const geoUrl = "https://ons-dp-prod-cdn.s3.eu-west-2.amazonaws.com/maptiles/ap-geos/v5";
 export const postcodesUrl =
-	"https://ons-dp-prod-cdn.s3.eu-west-2.amazonaws.com/maptiles/postcode-lookup/v1";
-export const lookupUrl = `https://ons-dp-prod-cdn.s3.eu-west-2.amazonaws.com/maptiles/area-lookup/v1`;
+	"https://ons-dp-prod-cdn.s3.eu-west-2.amazonaws.com/maptiles/postcode-lookup/v2";
+export const lookupUrl = `https://ons-dp-prod-cdn.s3.eu-west-2.amazonaws.com/maptiles/area-lookup/v3`;
 
 export const geotypes = [
 	{ codes: ["E00", "W00"], label: "Output Area" },
