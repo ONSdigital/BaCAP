@@ -96,7 +96,7 @@
 			{ "label": "Aged 80 to 84", "cells": [18] },
 			{ "label": "Aged 85 and over", "cells": [210] }
 		],
-		"dates": [2024],
+		"dates": [2025],
 		"miscParams": { "gender": 0 },
 		"unit": "%",
 		"dateFormat": "year",
@@ -123,7 +123,7 @@
 			{ "label": "Female", "cells": [2] },
 			{ "label": "Male", "cells": [1] }
 		],
-		"dates": [2024],
+		"dates": [2025],
 		"miscParams": { "c_age": 200 },
 		"unit": "%",
 		"dateFormat": "year",
