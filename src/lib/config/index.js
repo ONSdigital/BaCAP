@@ -4,7 +4,7 @@ export const baseUrl = "https://www.ons.gov.uk/visualisations/customprofiles";
 // breaking change to the structure of stored state (see getAppState()); bump the minor version for
 // anything else that should refresh the cached reference data, such as a new geography version
 // (which keeps superseded codes, so stored areas stay valid) or a best-fit/geography bug fix.
-export const appVersion = "1.1";
+export const appVersion = "1.2";
 export const initialState = {
 	activeArea: {
 		type: "Feature",

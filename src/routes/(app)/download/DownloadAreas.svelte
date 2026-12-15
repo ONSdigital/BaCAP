@@ -36,31 +36,34 @@
 	let areasLookup = $derived(Object.fromEntries(areasList.map((d) => [d.areacd, d])));
 
 	function getChildTypes(area) {
+		// Offer the child types the area actually has children of (from the CDN and childLookup),
+		// so that every option adds areas
+		const childTypecds = new Set(
+			getAllChildren(area.properties).map((d) => d.areacd.slice(0, 3))
+		);
 		return [...geogroups.slice(2)]
 			.reverse()
-			.filter((grp) =>
-				grp.codes.some((cd) =>
-					(["E12", "E47"].includes(area.properties.areacd.slice(0, 3))
-						? [...area.properties.child_typecds, "E07"]
-						: area.properties.child_typecds || []
-					).includes(cd)
-				)
-			)
+			.filter((grp) => grp.codes.some((cd) => childTypecds.has(cd)))
 			.map((grp) => ({ id: grp.key, label: grp.label, codes: grp.codes }));
+	}
+
+	function flattenChildren(children = []) {
+		// The CDN's area metadata (ap-geos v5+) groups children by type, as
+		// [{ key, label, areas: [{ areacd, areanm }] }]; earlier versions had a flat list of areas
+		return children.flatMap((d) => (Array.isArray(d?.areas) ? d.areas : [d]));
 	}
 
 	function getAllChildren(props) {
 		// Copy, so the children list in the area's CDN properties is never changed
-		const children = [...(props.children || [])];
+		const children = flattenChildren(props.children).filter((d) => d?.areacd);
 		if (childLookup[props.areacd]) {
 			const cds = new Set(children.map((d) => d.areacd));
 			for (const cd of childLookup[props.areacd]) {
-				if (!cds.has(cd)) {
+				if (!cds.has(cd) && areasLookup[cd]) {
 					cds.add(cd);
 					children.push(areasLookup[cd]);
 				}
 			}
-			return children;
 		}
 		return children;
 	}
