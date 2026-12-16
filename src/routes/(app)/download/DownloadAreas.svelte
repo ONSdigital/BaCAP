@@ -15,7 +15,7 @@
 	import { pluralise, formatName } from "@onsvisual/robo-utils";
 	import AreaSearch from "$lib/ui/AreaSearch.svelte";
 	import EditModal from "$lib/ui/EditModal.svelte";
-	import { geogroups, defaultAreaName, onsColors } from "$lib/config";
+	import { geogroups, geogroupsLookup, defaultAreaName, onsColors } from "$lib/config";
 	import { areaEvent } from "$lib/util/analytics";
 
 	let {
@@ -68,6 +68,14 @@
 		return children;
 	}
 
+	function getFits(areacd) {
+		// MSOAs are exact groups of OAs/LSOAs that Nomis serves directly, so they are not in the
+		// best-fit lookup and are requested by their own code. Any other area missing from the lookup
+		// has no best-fit, so gets no codes.
+		if (geogroupsLookup[areacd.slice(0, 3)]?.key === "msoa") return [[areacd]];
+		return bestFits[areacd] || [[]];
+	}
+
 	function makeChildAreas(selectedArea, childTypes, includeParent) {
 		const areas = [
 			...(includeParent ? [selectedArea.properties] : []),
@@ -83,7 +91,7 @@
 					d.areacd === selectedArea.properties.areacd
 			)
 			.map((d) => {
-				const fits = bestFits[d.areacd] || [[]];
+				const fits = getFits(d.areacd);
 				return {
 					type: "Feature",
 					geometry: null,
